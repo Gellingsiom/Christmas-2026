@@ -634,20 +634,20 @@ const CATS = ["All","Crackers","Napkins & Tablecovers","Gift Boxes","Balloons, S
 const TIER_LABELS = {early:"Early", oct:"Oct", nov:"Nov", dec:"Dec"};
 
 /* ---------------- stock status ----------------
-   Only lines that are out of stock (0) or low (under 10) are listed.
-   Source: Single Use Paper Co "Hotel Festive - Stock Availability Report", 10 Nov 2026.
+   Lines with fewer than 10 left are shown as out of stock.
+   Source: Single Use Paper Co "Hotel Festive - Stock Availability Report", received 3 Dec 2026.
    To update: edit this list (remove a code once it is back in stock). */
-const STOCK_AS_OF = "10 Nov 2026";
+const STOCK_AS_OF = "3 Dec 2026";
 const STOCK = {
-  // out of stock
-  SUDP120001:0, SUDP140001:0, SUJ140001:0, SUJ140002:0, SUJ140005:0, SUJ140010:0,
-  SUJ140014:0, SUJ140016:0, SUJGB0006:0, SUPCJ206:0, SUPCJ210:0,
-  // low stock (under 10)
-  SUDP09001:8, SUPCK006:5, SUDP500004:3, SUPCY0301:2, SUJGB0001:1
+  // out of stock (0, or under 10 left)
+  SUDP09001:0, SUDP120001:0, SUDP140001:0, SUDP500004:0, SUJ100005:0, SUJ110005:4,
+  SUJ110011:0, SUJ120005:6, SUJ120006:0, SUJ120012:0, SUJ120014:0, SUJ125003:0,
+  SUJ140001:0, SUJ140002:0, SUJ140003:0, SUJ140005:5, SUJ140010:3, SUJ140011:0,
+  SUJ140014:0, SUJ140015:0, SUJ140016:0, SUJBL0001:0, SUJGB0001:0, SUJGB0002:3,
+  SUJGB0006:0, SUPCJ206:0, SUPCJ210:8, SUPCK006:1, SUPCY0201:0, SUPCY0301:1
 };
 function stockState(p){
-  if(!(p.code in STOCK)) return null;
-  return STOCK[p.code] <= 0 ? "out" : "low";
+  return (p.code in STOCK) ? "out" : null;
 }
 
 /* ---------------- colour detection for cracker icon ---------------- */
@@ -833,7 +833,7 @@ function closeModal(){
 overlay.addEventListener('click', e=>{ if(e.target===overlay) closeModal(); });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
 
-document.getElementById('stockNote').textContent = "Items marked OUT OF STOCK or LOW STOCK — availability checked " + STOCK_AS_OF + ".";
+document.getElementById('stockNote').textContent = "Items marked OUT OF STOCK — availability checked " + STOCK_AS_OF + ".";
 searchEl.addEventListener('input', render);
 tierSelect.addEventListener('change', render);
 render();
